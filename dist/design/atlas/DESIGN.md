@@ -240,9 +240,11 @@ A surface takes a shadow or a border, never both. Layered surfaces (toasts, popo
 
 Radius follows one size chart: none 0, xs 2, sm 4, md 6, lg 8, xl 12, 2xl 16, 3xl 24, full. Components apply a size rather than a role. Buttons and inputs take sm (4); chips, labels and dots are pills or circles; cards take lg (8); sections take 2xl (16). A section's corner rounds where it meets the canvas and stays square where it meets an edge.
 
+Every rounded corner except a pill or circle takes 60% corner smoothing, the iOS-style squircle. In Figma, set it on each layer. The built CSS applies it where the browser supports `corner-shape`, drawing xs to 3xl at 1.6 times the listed radius to match the Figma shape. Other browsers get plain round corners. Use the radius tokens, and set `corner-shape: round` yourself on a pill, a circle or a radius typed by hand.
+
 ## Components
 
-- **Buttons:** green fill, square at 4.
+- **Buttons:** green fill, radius sm (4).
 - **Toasts:** neutral, with a filled state disc and the state-colored title.
 - **Footer:** two patterns. The contained card ships first: the inverse surface, 16 on every corner, margins matching the section margins, portrait on phones and 3:2 from 720px. The flush colophon rounds its top corners and sits square at the page bottom.
 - **Menu button:** the label at weight 650, matching the 1.5px line stroke, beside two 20px lines.

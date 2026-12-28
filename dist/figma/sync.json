@@ -2156,6 +2156,19 @@
       }
     },
     {
+      "name": "corner/smoothing",
+      "collection": "01 Brand",
+      "type": "FLOAT",
+      "scopes": [],
+      "codeSyntax": {
+        "WEB": "var(--corner-smoothing)"
+      },
+      "description": "",
+      "values": {
+        "Value": 0.6
+      }
+    },
+    {
       "name": "radius/none",
       "collection": "01 Brand",
       "type": "FLOAT",

@@ -2,7 +2,7 @@
 // all from the DTCG source in tokens/. Generated files carry a header saying so.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ROOT, loadModes, walk, aliasOf, resolveValue, publicPath } from './lib/tokens.mjs';
+import { ROOT, loadModes, walk, aliasOf, resolveValue, publicPath, get } from './lib/tokens.mjs';
 import { toCss, toHex } from './lib/color.mjs';
 import { designMd } from './lib/design-md.mjs';
 import { figmaPayload } from './lib/figma.mjs';
@@ -120,6 +120,19 @@ function block(selector, { base, modern }, indent = '') {
 const isCore = (path) => path.startsWith('brand.') || path.startsWith('intent.');
 const isThemed = (path) => path.startsWith('patterns.');
 
+// Corner smoothing as Figma and iOS draw it. CSS has no smoothing amount, so where the browser has
+// corner-shape, each radius grows by the smoothing and takes the superellipse that keeps the middle
+// of the corner where the round one sat. Elsewhere the listed radius stays round. `full` is left
+// alone: a pill or circle sets corner-shape: round itself, since no selector can match on a value.
+function smoothing(tree) {
+  const s = get(tree, 'brand.corner.smoothing').$value;
+  const shape = `superellipse(${+Math.log2(-1 / Math.log2(1 - (1 - Math.SQRT1_2) / (1 + s))).toFixed(2)})`;
+  const radii = Object.entries(get(tree, 'brand.radius'))
+    .filter(([k, t]) => !k.startsWith('$') && k !== 'full' && t.$value.value)
+    .map(([k, t]) => `    ${cssName(`brand.radius.${k}`)}: ${+(t.$value.value * (1 + s)).toFixed(2)}${t.$value.unit};`);
+  return `/* Corner smoothing. Set corner-shape: round yourself on a pill, a circle or a radius typed by hand. */\n@supports (corner-shape: ${shape}) {\n  :root {\n${radii.join('\n')}\n  }\n  *, ::before, ::after {\n    corner-shape: ${shape};\n  }\n}\n`;
+}
+
 // Reduced motion is not a mode: each duration names its reduced value in an extension.
 function reduced(tree) {
   const lines = [];
@@ -137,7 +150,7 @@ for (const [mode, { tree }] of Object.entries(modes)) {
   // Standalone file per brand × theme: Brand and Intent, then Patterns for this theme.
   out(
     `dist/css/${mode}.css`,
-    HEADER + block(':root', declarations(tree, isCore)) + block(':root', declarations(tree, isThemed)) + reduced(tree),
+    HEADER + block(':root', declarations(tree, isCore)) + block(':root', declarations(tree, isThemed)) + smoothing(tree) + reduced(tree),
   );
 }
 
@@ -152,6 +165,7 @@ for (const [brand, { light, dark }] of Object.entries(brands)) {
     `@media (prefers-color-scheme: dark) {\n` +
     block(':root:not([data-theme="light"])', darkDecl, '  ') +
     `}\n` +
+    smoothing(light) +
     reduced(light);
   out(`dist/css/${brand}.css`, css);
   out(`dist/design/${brand}/DESIGN.md`, designMd(brand, 'light', modes[`${brand}-light`]));

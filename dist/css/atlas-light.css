@@ -131,6 +131,7 @@
   --spacing-1-5: 6px;
   --spacing-3-5: 14px;
   --spacing-full: 9999px;
+  --corner-smoothing: 0.6;
   --radius-none: 0px;
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -473,6 +474,21 @@
     --color-scrim: oklch(25.79% 0.0252 134 / 0.4);
     --color-overlay-hover: oklch(25.79% 0.0252 134 / 0.05);
     --color-overlay-pressed: oklch(25.79% 0.0252 134 / 0.1);
+  }
+}
+/* Corner smoothing. Set corner-shape: round yourself on a pill, a circle or a radius typed by hand. */
+@supports (corner-shape: superellipse(1.78)) {
+  :root {
+    --radius-xs: 3.2px;
+    --radius-sm: 6.4px;
+    --radius-md: 9.6px;
+    --radius-lg: 12.8px;
+    --radius-xl: 19.2px;
+    --radius-2xl: 25.6px;
+    --radius-3xl: 38.4px;
+  }
+  *, ::before, ::after {
+    corner-shape: superellipse(1.78);
   }
 }
 @media (prefers-reduced-motion: reduce) {

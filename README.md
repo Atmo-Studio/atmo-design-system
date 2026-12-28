@@ -42,7 +42,7 @@ switching one thing.
 
 | Layer | File | Modes | Holds |
 |---|---|---|---|
-| Brand | `tokens/brand.tokens.json` | one | Raw values: five color ramps (stone, green, clay, blue, ochre), two signal greens and deep ink, the type scale, spacing, radius, stroke, shadow, motion |
+| Brand | `tokens/brand.tokens.json` | one | Raw values: five color ramps (stone, green, clay, blue, ochre), two signal greens and deep ink, the type scale, spacing, radius, corner smoothing, stroke, shadow, motion |
 | Intent | `tokens/intent/<sub-brand>.tokens.json` | one per sub-brand: atmo, atlas, brand-os | What each ramp means, stop for stop: `neutral`, `accent`, `error`, `success`, `warning`, `info`, `base`, plus `live` (the open-now green) and `ink` (deep ink for shadows) |
 | Patterns | `tokens/patterns/<theme>.tokens.json`, `tokens/patterns/components.tokens.json` | one per theme: light, dark | Roles: surfaces, text, borders, action, status, focus, type roles, elevation, motion; and the component geometry no role can hold |
 
@@ -82,6 +82,16 @@ points at a px leading token on the 4px baseline grid, and the unitless ratio si
 
 **Type sizes and leading ship in rem.** The source keeps px, which Figma reads, and the CSS build
 divides by 16, so text and its leading follow the visitor's browser text size.
+
+## Corners
+
+Every rounded corner except a pill or circle takes `brand.corner.smoothing`, 60%. Where the browser
+supports `corner-shape`, the built CSS sets the superellipse on every element and draws `xs` to `3xl`
+at 1.6 times the listed size to match the Figma shape. Other browsers get plain round corners. Set
+`corner-shape: round` yourself on a pill, a circle or a radius typed by hand.
+
+In Figma, set smoothing to 60% on each new rounded layer. The `corner/smoothing` variable records the
+value, but it cannot be bound to a layer, and the parity check does not read layers.
 
 ## Build and check
 

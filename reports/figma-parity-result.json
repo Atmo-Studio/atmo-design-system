@@ -1,10 +1,10 @@
 {
-  "capturedAt": "2026-11-25T03:44:04.036Z",
+  "capturedAt": "2026-12-28T15:08:26.956Z",
   "collections": {
     "01 Brand": {
       "match": true,
-      "count": 152,
-      "digest": "ce50a7700ec0d",
+      "count": 153,
+      "digest": "a8367d6d99fbe",
       "modes": "Value"
     },
     "02 Intent": {

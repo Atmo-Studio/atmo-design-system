@@ -3051,6 +3051,25 @@
         }
       }
     },
+    "corner": {
+      "smoothing": {
+        "$type": "number",
+        "$value": 0.6,
+        "$extensions": {
+          "studio.atmo": {
+            "provenance": {
+              "kind": "decided",
+              "date": "2026-12-28",
+              "rule": "Every rounded corner takes 60% corner smoothing, the iOS-style squircle; pills and circles stay round",
+              "confirmed": "I want every rounded corner radius to have a 60% corner smoothing, more of an iOS-like squircle"
+            }
+          },
+          "studio.atmo.figma": {
+            "scopes": []
+          }
+        }
+      }
+    },
     "radius": {
       "none": {
         "$type": "dimension",

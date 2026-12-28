@@ -2,15 +2,15 @@
 
 # Figma parity
 
-The Atmo Design System Figma library against `dist/figma/sync.json`, checked inside the library by `dist/figma/parity-check.js`. Each line compared holds a variable's name, type, scopes, code syntax and its value in every mode. Captured 2026-11-25T03:44:04.036Z.
+The Atmo Design System Figma library against `dist/figma/sync.json`, checked inside the library by `dist/figma/parity-check.js`. Each line compared holds a variable's name, type, scopes, code syntax and its value in every mode. Captured 2026-12-28T15:08:26.956Z.
 
-- **Variables:** 356 in code; 01 Brand 152, 02 Intent 80, 03 Patterns 124 in Figma
+- **Variables:** 357 in code; 01 Brand 153, 02 Intent 80, 03 Patterns 124 in Figma
 - **Effect styles:** 2 in code, 2 in Figma
 - **Differences:** 0
 
 | Collection | Checksum | Match |
 |---|---|---|
-| 01 Brand | `ce50a7700ec0d` | yes |
+| 01 Brand | `a8367d6d99fbe` | yes |
 | 02 Intent | `1e46a210ad8e65` | yes |
 | 03 Patterns | `9a3b8d873fe06` | yes |
 | Effect styles | `93b58606787f3` | yes |
