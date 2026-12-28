@@ -2,15 +2,15 @@
 
 # Figma parity
 
-The Atmo Design System Figma library against `dist/figma/sync.json`, checked inside the library by `dist/figma/parity-check.js`. Each line compared holds a variable's name, type, scopes, code syntax and its value in every mode. Captured 2026-12-28T15:08:26.956Z.
+The Atmo Design System Figma library against `dist/figma/sync.json`, checked inside the library by `dist/figma/parity-check.js`. Each line compared holds a variable's name, type, scopes, code syntax and its value in every mode. Captured 2026-12-28T15:17:46.839Z.
 
-- **Variables:** 357 in code; 01 Brand 153, 02 Intent 80, 03 Patterns 124 in Figma
+- **Variables:** 357 in code; 01 Brand 152, 02 Intent 80, 03 Patterns 124 in Figma
 - **Effect styles:** 2 in code, 2 in Figma
-- **Differences:** 0
+- **Differences:** 1
 
 | Collection | Checksum | Match |
 |---|---|---|
-| 01 Brand | `a8367d6d99fbe` | yes |
+| 01 Brand | `ce50a7700ec0d` | **no** |
 | 02 Intent | `1e46a210ad8e65` | yes |
 | 03 Patterns | `9a3b8d873fe06` | yes |
 | Effect styles | `93b58606787f3` | yes |
@@ -21,3 +21,9 @@ The Atmo Design System Figma library against `dist/figma/sync.json`, checked ins
 - **Shadows outside Atmo Light.** Figma effect styles have no modes, so `elevation/floating` and `elevation/overlay` carry Atmo Light's values. Dark and Atlas shadows live in code; `color/shadow-tint` holds their tint per mode.
 - **Older bindings in the library.** The Decent Design System and lilac library bindings, the dangling references to the deleted `Typography` collection and the "113 px" label on text-10xl were not touched, because they sit on existing pages.
 - **Tints per sub-brand.** A Figma alias cannot carry an opacity, so `color/glass`, `color/scrim` and `color/overlay/*` hold raw values in Patterns, the Atmo ones. Atlas's green-tinted versions live in code only.
+
+## Differences
+
+| Kind | Token | Code | Figma |
+|---|---|---|---|
+| variable | 01 Brand / corner/smoothing | FLOAT||var(--corner-smoothing)|0.6 | missing in Figma |
